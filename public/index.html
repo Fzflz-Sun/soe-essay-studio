@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>央企申论与时政写作精训工坊 · 2026 时政大作文与 AI 批改平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand" id="btnGoHome" title="返回题目大厅">
+        <span class="brand-seal">申论</span>
+        <div>
+          <div class="brand-title">央企申论与时政写作精训工坊</div>
+          <div class="brand-sub">2026 时政热点 · 850字议论文精训 · 一键生成 AI 阅卷诊断 Prompt</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-center" id="studioTimerWrap" style="display:none;">
+      <select id="timerPreset" class="timer-select" title="选择练习时长">
+        <option value="30">30 分钟速写</option>
+        <option value="40" selected>40 分钟标准</option>
+        <option value="50">50 分钟精磨</option>
+      </select>
+      <div class="timer-pill" id="timerPill">
+        <span id="timerText">40:00</span>
+        <button class="icon-btn" id="btnTimerToggle" title="开始/暂停计时">▶</button>
+        <button class="icon-btn" id="btnTimerReset" title="重置计时">↺</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn-ghost" id="btnOpenToolkit">📚 模板与金句库</button>
+      <button class="btn-ghost" id="btnOpenUniversalPrompt">🤖 通用 AI 批改 Prompt</button>
+      <button class="btn-outline-light" id="btnBackHub" style="display:none;">← 题目大厅</button>
+    </div>
+  </header>
+
+  <!-- 视图一：题目大厅 -->
+  <main class="container" id="viewHome">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="badge badge-crimson">2026 时政深度融合</span>
+          <span class="badge badge-navy">央企 / 国考 750–950 字大作文</span>
+          <span class="badge badge-gold">写作 + 范文拆解 + AI 诊断闭环</span>
+        </div>
+        <h1>从“不知怎么下笔”到“40 分钟写出一类文”</h1>
+        <p class="hero-desc">
+          精选 <strong>12 道 2025–2026 央企与国考最高频时政大作文题</strong>（紧扣“十五五”开局、人工智能+、智能经济新形态、耐心资本、反内卷统一大市场、算电协同、投资于人等最新热词）。每题配齐<strong>五段三分式破题提纲、实时时政词命中检测、850 字高分范文</strong>，写完一键生成<strong>标准 AI 深度批改 Prompt</strong>，直接粘贴给任意 AI 定位短板、逐句升格。
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary btn-lg" id="btnQuickStart">✍️ 开始练第 1 篇（人工智能+）</button>
+          <button class="btn-secondary btn-lg" id="btnHeroPrompt">🤖 查看/复制标准 AI 批改 Prompt</button>
+          <button class="btn-outline btn-lg" id="btnHeroToolkit">📖 先看“五段三分式”速成模板</button>
+        </div>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <div class="metric-val" id="statTotalTopics">12 篇</div>
+          <div class="metric-lbl">2026 时政精选大作文</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="statPracticed">0 篇</div>
+          <div class="metric-lbl">当前已动笔练习</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="statTotalWords">0 字</div>
+          <div class="metric-lbl">累计有效写作字数</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="statVersions">0 份</div>
+          <div class="metric-lbl">历史存档迭代稿件</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-strip">
+      <div class="wf-step"><strong>① 审题破题</strong><span>先看材料抓痛点，卡壳时按需展开“五段三分式”提纲与热词</span></div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step"><strong>② 限时写作</strong><span>支持“五段引导模式”控制每段字数，实时高亮命中的时政词</span></div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step"><strong>③ 范文对照</strong><span>展开 850 字高分范文与结构拆解标注，逐项勾选评分要点自查</span></div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step"><strong>④ AI 红笔精批</strong><span>一键复制专属诊断 Prompt 粘贴给 AI，拿到估分、短板与改写示范</span></div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="catalog-head">
+        <h2>2026 时政大作文精训题库</h2>
+        <div class="filter-bar" id="categoryFilters"></div>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+  </main>
+
+  <!-- 视图二：沉浸式写作工坊 -->
+  <main class="studio-shell" id="viewStudio" style="display:none;">
+    <!-- 左侧：材料 / 提纲 / 范文 -->
+    <aside class="studio-left">
+      <div class="left-tabs" id="leftTabs">
+        <button class="ltab active" data-ltab="material">📄 题目与材料</button>
+        <button class="ltab" data-ltab="outline">🧭 破题与提纲</button>
+        <button class="ltab" data-ltab="sample">🏆 850字范文</button>
+      </div>
+      <div class="left-scroll" id="leftPaneContent"></div>
+    </aside>
+
+    <!-- 右侧：专注写作纸 + 实时仪表盘 + AI Prompt 生成 -->
+    <section class="studio-right">
+      <div class="desk-topbar">
+        <div class="desk-modes">
+          <button class="mode-pill active" id="btnModeFree">自由写作模式</button>
+          <button class="mode-pill" id="btnModeGuided">五段三分式引导（新手推荐）</button>
+        </div>
+        <div class="desk-actions">
+          <button class="btn-sm btn-outline" id="btnSaveVersion">💾 存为历史版本</button>
+          <button class="btn-sm btn-outline" id="btnViewVersions">🕘 历史稿 (<span id="curVersionCount">0</span>)</button>
+          <button class="btn-sm btn-outline" id="btnExportMd">⬇ 导出 MD</button>
+          <button class="btn-sm btn-outline" id="btnClearDraft">清空</button>
+        </div>
+      </div>
+
+      <!-- 实时写作状态仪表盘 -->
+      <div class="stats-bar">
+        <div class="stats-left">
+          <span>有效字数：<strong id="liveWordCount">0</strong> 字 <small class="muted" id="targetWordRange">(目标 750–950 字)</small></span>
+          <span>段落：<strong id="liveParaCount">0</strong> 段</span>
+          <span>命中时政词：<strong id="liveBuzzHit">0 / 8</strong></span>
+        </div>
+        <span class="status-tag" id="wordStatusTag">待起笔</span>
+      </div>
+      <div class="word-progress"><span id="wordProgressFill" style="width:0%"></span></div>
+
+      <!-- 标题栏 -->
+      <div class="title-input-wrap">
+        <input type="text" id="essayTitleInput" class="title-input" placeholder="在此输入自拟标题（建议 12–18 字，对称有力，如《以数智赋能强根基，以耐心资本育新质》）" />
+        <span class="title-len" id="titleLenHint">0 字</span>
+      </div>
+
+      <!-- 正文区域：自由写作 / 五段引导 二选一 -->
+      <div class="editor-wrap" id="freeEditorWrap">
+        <textarea id="freeEssayTextarea" class="essay-paper" placeholder="请在此撰写正文（建议五段三分式：引论约 130 字 → 分论点一约 200 字 → 分论点二约 200 字 → 分论点三约 180 字 → 结尾升华约 120 字；每段回车分段，系统自动实时保存）..."></textarea>
+      </div>
+
+      <div class="guided-wrap" id="guidedEditorWrap" style="display:none;">
+        <!-- 动态渲染 5 个带字数目标与结构提示的段落卡片 -->
+      </div>
+
+      <!-- 底部核心操作栏：AI 深度批改 Prompt 生成 -->
+      <div class="desk-footer">
+        <div class="desk-nav">
+          <button class="btn-sm btn-outline" id="btnPrevTopic">← 上一题</button>
+          <button class="btn-sm btn-outline" id="btnNextTopic">下一题 →</button>
+        </div>
+        <div class="ai-cta-group">
+          <button class="btn-outline" id="btnQuickCopyCoach">⚡ 一键复制全能 AI 批改 Prompt</button>
+          <button class="btn-primary" id="btnOpenPromptModal">🤖 生成 / 切换 AI 诊断 Prompt（3 种模式）</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 弹窗一：AI 批改诊断 Prompt 生成器 -->
+  <div class="modal-overlay" id="modalPrompt" style="display:none;">
+    <div class="modal-box modal-xl">
+      <div class="modal-head">
+        <h3 id="promptModalTitle">🤖 标准 AI 作文批改与提升诊断 Prompt</h3>
+        <button class="modal-close" data-close="modalPrompt">✕</button>
+      </div>
+      <div class="modal-subbar" id="promptModeTabs"></div>
+      <div class="modal-body">
+        <div class="prompt-hint-bar">
+          <span id="promptModeDesc"></span>
+          <div style="display:flex;gap:8px;flex-shrink:0;">
+            <button class="btn-sm btn-outline" id="btnToggleBlankPrompt">切换为通用空白模板</button>
+            <button class="btn-sm btn-primary" id="btnCopyPromptText">📋 一键复制完整 Prompt</button>
+          </div>
+        </div>
+        <textarea id="promptPreviewArea" class="prompt-preview"></textarea>
+        <div class="prompt-tips">
+          💡 <strong>使用方式</strong>：点击上方「一键复制完整 Prompt」，直接粘贴发送给 <strong>Gemini / ChatGPT / Claude / DeepSeek / Kimi</strong>，即可拿到真实考场估分、六维能力诊断、最致命短板 TOP 2、红笔逐句升格示范及下一篇专项训练处方。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗二：写作模板与时政金句库 -->
+  <div class="modal-overlay" id="modalToolkit" style="display:none;">
+    <div class="modal-box modal-xl">
+      <div class="modal-head">
+        <h3>📚 央企申论万能提分骨架 &amp; 2025–2026 时政金句库</h3>
+        <button class="modal-close" data-close="modalToolkit">✕</button>
+      </div>
+      <div class="modal-subbar" id="toolkitTabs"></div>
+      <div class="modal-body" id="toolkitBody"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗三：历史版本对比 -->
+  <div class="modal-overlay" id="modalVersions" style="display:none;">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h3>🕘 本题历史写作版本存档</h3>
+        <button class="modal-close" data-close="modalVersions">✕</button>
+      </div>
+      <div class="modal-body" id="versionsBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" style="display:none;"></div>
+
+  <script src="data/essays_part1.js"></script>
+  <script src="data/essays_part2.js"></script>
+  <script src="data/templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
