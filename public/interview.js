@@ -58,6 +58,90 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatRich(s) {
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+  }
+
+  function normalizeFollowUp(f) {
+    if (f && typeof f === "object") {
+      return { q: String(f.q || ""), a: String(f.a || "") };
+    }
+    return { q: String(f || ""), a: "" };
+  }
+
+  function renderFollowUpsBlock(q, heading, openByDefault) {
+    const items = (q.followUps || []).map(normalizeFollowUp);
+    if (!items.length) return "";
+    const anyAnswer = items.some((x) => x.a);
+    return `
+      <div class="outline-card fu-card" style="margin-top:14px;">
+        <div class="fu-head">
+          <h4 style="color:var(--navy);margin:0;">${esc(heading)}</h4>
+          ${anyAnswer ? `<button type="button" class="btn-sm btn-outline fu-toggle-all" data-open="${openByDefault ? "1" : "0"}">${openByDefault ? "收起全部答案" : "展开全部答案"}</button>` : ""}
+        </div>
+        <div class="fu-list">
+          ${items
+            .map((fu, i) => {
+              if (!fu.a) {
+                return `<div class="fu-item fu-item-plain"><span class="fu-badge">追问 ${i + 1}</span><span>${formatRich(fu.q)}</span></div>`;
+              }
+              const ansParas = fu.a
+                .split(/\r?\n+/)
+                .map((x) => x.trim())
+                .filter(Boolean);
+              const ansSec = estimateSpeechSec(fu.a);
+              return `
+                <details class="fu-item" ${openByDefault ? "open" : ""}>
+                  <summary class="fu-q">
+                    <span class="fu-badge">追问 ${i + 1}</span>
+                    <span class="fu-q-text">${formatRich(fu.q)}</span>
+                    <span class="fu-chevron">参考应对 ▾</span>
+                  </summary>
+                  <div class="fu-a">
+                    <div class="fu-a-bar">
+                      <span>💡 高分参考应对（约 ${countChars(fu.a)} 字 · ${fmtDur(ansSec)}）</span>
+                      <button type="button" class="btn-xs btn-outline fu-copy-btn" data-fu-idx="${i}">复制话术</button>
+                    </div>
+                    <div class="fu-a-body">
+                      ${ansParas.map((p) => `<p>${formatRich(p)}</p>`).join("")}
+                    </div>
+                  </div>
+                </details>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function bindFollowUpEvents(pane, q) {
+    const toggleAllBtn = pane.querySelector(".fu-toggle-all");
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener("click", () => {
+        const currentlyOpen = toggleAllBtn.getAttribute("data-open") === "1";
+        const nextOpen = !currentlyOpen;
+        pane.querySelectorAll("details.fu-item").forEach((el) => {
+          el.open = nextOpen;
+        });
+        toggleAllBtn.setAttribute("data-open", nextOpen ? "1" : "0");
+        toggleAllBtn.textContent = nextOpen ? "收起全部答案" : "展开全部答案";
+      });
+    }
+    const items = (q.followUps || []).map(normalizeFollowUp);
+    pane.querySelectorAll(".fu-copy-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const i = Number(btn.getAttribute("data-fu-idx"));
+        if (items[i] && items[i].a) {
+          copyText(items[i].a.replace(/\*\*/g, ""), `已复制「追问 ${i + 1}」高分参考应对话术！`);
+        }
+      });
+    });
+  }
+
   function countChars(text) {
     return String(text || "").replace(/\s+/g, "").length;
   }
@@ -327,7 +411,7 @@
               🎯 ${esc(q.intent.slice(0, 62))}${q.intent.length > 62 ? "…" : ""}
             </div>
             <div class="topic-card-foot">
-              <span>建议口述 ${fmtDur(q.targetSec)} · ${q.followUps.length} 个追问预测</span>
+              <span>建议口述 ${fmtDur(q.targetSec)} · ${q.followUps.length} 个追问含参考答复</span>
               ${statusHtml}
             </div>
           </div>
@@ -407,23 +491,19 @@
 
         <div class="outline-card" style="margin-top:14px;border-left:4px solid var(--navy);">
           <h4 style="color:var(--navy);">🎯 考官核心考察意图</h4>
-          <div>${esc(q.intent)}</div>
+          <div>${formatRich(q.intent)}</div>
         </div>
 
         <div class="outline-card pitfall-card">
           <h4>⚠️ 极易扣分的常见雷区</h4>
           <ul>
-            ${q.pitfalls.map((p) => `<li>${esc(p)}</li>`).join("")}
+            ${q.pitfalls.map((p) => `<li>${formatRich(p)}</li>`).join("")}
           </ul>
         </div>
 
-        <div class="outline-card">
-          <h4 style="color:var(--navy);">🔥 考官大概率紧接着问的「连环追问」</h4>
-          <ul>
-            ${q.followUps.map((f) => `<li>${esc(f)}</li>`).join("")}
-          </ul>
-        </div>
+        ${renderFollowUpsBlock(q, "🔥 考官大概率紧接着问的「连环追问」（点击展开参考应对）", false)}
       `;
+      bindFollowUpEvents(pane, q);
       return;
     }
 
@@ -451,7 +531,7 @@
         </div>
         <div class="outline-card">
           <ul>
-            ${q.framework.map((step) => `<li style="white-space:pre-wrap;">${esc(step)}</li>`).join("")}
+            ${q.framework.map((step) => `<li style="white-space:pre-wrap;">${formatRich(step)}</li>`).join("")}
           </ul>
         </div>
       `;
@@ -491,16 +571,12 @@
         </div>
       </div>
       <div class="sample-paper">
-        ${paras.map((p) => `<div class="sample-para" style="text-indent:0;">${esc(p)}</div>`).join("")}
+        ${paras.map((p) => `<div class="sample-para" style="text-indent:0;">${formatRich(p)}</div>`).join("")}
       </div>
-      <div class="outline-card" style="margin-top:14px;">
-        <h4 style="color:var(--navy);">🔥 准备好应对这几个连环追问</h4>
-        <ul>
-          ${q.followUps.map((f) => `<li>${esc(f)}</li>`).join("")}
-        </ul>
-      </div>
+      ${renderFollowUpsBlock(q, "🔥 准备好应对这几个连环追问（含高分参考话术）", true)}
     `;
-    $("btnCopyIvSample").addEventListener("click", () => copyText(q.sampleAnswer, "已复制本题口述参考范答！"));
+    bindFollowUpEvents(pane, q);
+    $("btnCopyIvSample").addEventListener("click", () => copyText(q.sampleAnswer.replace(/\*\*/g, ""), "已复制本题口述参考范答！"));
     $("btnHideIvSample").addEventListener("click", () => {
       ivState.revealSample[q.id] = false;
       saveIvState();
@@ -587,8 +663,13 @@
       "## 二、高分口述参考稿",
       q.sampleAnswer,
       "",
-      "## 三、考官连环追问预测",
-      ...q.followUps.map((f, i) => `${i + 1}. ${f}`),
+      "## 三、考官连环追问与参考应对",
+      ...q.followUps.map((f, i) => {
+        const fu = normalizeFollowUp(f);
+        return fu.a
+          ? `### 追问 ${i + 1}：${fu.q}\n\n${fu.a}\n`
+          : `${i + 1}. ${fu.q}`;
+      }),
       "",
       "## 四、AI 终面官点评 Prompt",
       "```markdown",
