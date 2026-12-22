@@ -860,40 +860,8 @@
     showToast("已导出包含习作、范文与 AI 批改 Prompt 的 Markdown 文件！");
   }
 
-  // ==================== 护眼夜间模式切换 ====================
-  const THEME_KEY = "soe_studio_theme_v1";
-  function updateThemeBtn() {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const btn = $("btnToggleTheme");
-    if (btn) {
-      btn.textContent = isDark ? "☀️ 日间" : "🌙 夜间";
-      btn.title = isDark ? "切换为日间亮色模式" : "切换为护眼黑暗模式";
-    }
-  }
-
-  function toggleTheme() {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const next = isDark ? "light" : "dark";
-    if (next === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch {
-      // ignore
-    }
-    updateThemeBtn();
-    showToast(next === "dark" ? "🌙 已开启护眼黑暗模式" : "☀️ 已切换为日间模式", 1800);
-  }
-
   // ==================== 事件绑定 ====================
   function initEvents() {
-    updateThemeBtn();
-    const themeBtn = $("btnToggleTheme");
-    if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
-
     $("btnGoHome").addEventListener("click", () => showView("home"));
     $("btnBackHub").addEventListener("click", () => {
       if (window.InterviewModule && window.InterviewModule.isActive()) {

@@ -6,16 +6,39 @@
   <title>央企申论写作 &amp; 面试实战精训工坊 · 2026 时政作文与 AI 面试官</title>
   <script>
     (function () {
-      try {
-        var saved = localStorage.getItem("soe_studio_theme_v1");
-        var preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (saved === "dark" || (!saved && preferDark)) {
+      var KEY = "soe_studio_theme_v1";
+      function applyTheme(theme) {
+        if (theme === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
         }
+        var btn = document.getElementById("btnToggleTheme");
+        if (btn) {
+          btn.textContent = theme === "dark" ? "☀️ 日间" : "🌙 夜间";
+          btn.title = theme === "dark" ? "切换为日间亮色模式" : "切换为护眼黑暗模式";
+        }
+      }
+      try {
+        var saved = localStorage.getItem(KEY);
+        var preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(saved === "dark" || (!saved && preferDark) ? "dark" : "light");
       } catch (e) {}
+      window.__toggleStudioTheme = function () {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        var next = isDark ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        if (window.StudioToast) {
+          window.StudioToast(next === "dark" ? "🌙 已开启护眼黑暗模式" : "☀️ 已切换为日间模式", 1800);
+        }
+      };
+      document.addEventListener("DOMContentLoaded", function () {
+        applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+      });
     })();
   </script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261222dark2" />
 </head>
 <body>
   <!-- 顶部导航栏 -->
@@ -49,7 +72,7 @@
     </div>
 
     <div class="topbar-right">
-      <button class="btn-ghost" id="btnToggleTheme" title="切换日间/护眼夜间模式">🌙 夜间</button>
+      <button class="btn-ghost" id="btnToggleTheme" onclick="window.__toggleStudioTheme()" title="切换日间/护眼夜间模式">🌙 夜间</button>
       <button class="btn-ghost" id="btnOpenToolkit">📚 模板与金句库</button>
       <button class="btn-ghost" id="btnOpenUniversalPrompt">🤖 通用 AI 批改 Prompt</button>
       <button class="btn-outline-light" id="btnBackHub" style="display:none;">← 题目大厅</button>
@@ -358,11 +381,11 @@
 
   <div class="toast" id="toast" style="display:none;"></div>
 
-  <script src="data/essays_part1.js"></script>
-  <script src="data/essays_part2.js"></script>
-  <script src="data/templates.js"></script>
-  <script src="data/interviews.js"></script>
-  <script src="app.js"></script>
-  <script src="interview.js"></script>
+  <script src="data/essays_part1.js?v=20261222dark2"></script>
+  <script src="data/essays_part2.js?v=20261222dark2"></script>
+  <script src="data/templates.js?v=20261222dark2"></script>
+  <script src="data/interviews.js?v=20261222dark2"></script>
+  <script src="app.js?v=20261222dark2"></script>
+  <script src="interview.js?v=20261222dark2"></script>
 </body>
 </html>

@@ -1110,7 +1110,7 @@ mark.hl-buzz {
 }
 
 /* ==================== 护眼黑暗模式 (Dark Mode) ==================== */
-[data-theme="dark"] {
+html[data-theme="dark"] {
   color-scheme: dark;
   --ink: #e2e8f0;
   --muted: #94a3b8;
@@ -1127,6 +1127,19 @@ mark.hl-buzz {
   --border: #283347;
   --border-strong: #394862;
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: #0f141c !important;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .workflow-strip,
+html[data-theme="dark"] .topic-card {
+  background: #171e2b;
+  border-color: #283347;
 }
 
 [data-theme="dark"] .topbar {
