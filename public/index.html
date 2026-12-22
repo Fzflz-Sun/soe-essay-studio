@@ -3,20 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>央企申论与时政写作精训工坊 · 2026 时政大作文与 AI 批改平台</title>
+  <title>央企申论写作 &amp; 面试实战精训工坊 · 2026 时政作文与 AI 面试官</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- 顶部导航栏 -->
   <header class="topbar">
     <div class="topbar-left">
-      <div class="brand" id="btnGoHome" title="返回题目大厅">
-        <span class="brand-seal">申论</span>
+      <div class="brand" id="btnGoHome" title="返回申论写作大厅">
+        <span class="brand-seal">央企</span>
         <div>
-          <div class="brand-title">央企申论与时政写作精训工坊</div>
-          <div class="brand-sub">2026 时政热点 · 850字议论文精训 · 一键生成 AI 阅卷诊断 Prompt</div>
+          <div class="brand-title">央企申论写作 &amp; 面试精训工坊</div>
+          <div class="brand-sub">2026 时政大作文（12篇）· 数字化/央企面试实战（20题）· AI 深度诊断</div>
         </div>
       </div>
+
+      <nav class="nav-tabs" aria-label="功能模块切换">
+        <button class="nav-tab active" data-nav="essay">✍️ 申论写作 (12)</button>
+        <button class="nav-tab" data-nav="interview">🎤 面试实战 (20) <span class="nav-new">NEW</span></button>
+      </nav>
     </div>
 
     <div class="topbar-center" id="studioTimerWrap" style="display:none;">
@@ -54,7 +59,8 @@
         </p>
         <div class="hero-actions">
           <button class="btn-primary btn-lg" id="btnQuickStart">✍️ 开始练第 1 篇（人工智能+）</button>
-          <button class="btn-secondary btn-lg" id="btnHeroPrompt">🤖 查看/复制标准 AI 批改 Prompt</button>
+          <button class="btn-secondary btn-lg" id="btnHeroInterview">🎤 进入央企/数字化面试实战（20题）</button>
+          <button class="btn-outline btn-lg" id="btnHeroPrompt">🤖 查看/复制标准 AI 批改 Prompt</button>
           <button class="btn-outline btn-lg" id="btnHeroToolkit">📖 先看“五段三分式”速成模板</button>
         </div>
       </div>
@@ -165,6 +171,132 @@
     </section>
   </main>
 
+  <!-- 视图三：面试实战大厅 -->
+  <main class="container" id="viewInterviewHub" style="display:none;">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="badge badge-crimson">国投高新 / 央企校招面试真题风向</span>
+          <span class="badge badge-navy">结构化 + 半结构化 + 数字化专业面 + 无领导群面</span>
+          <span class="badge badge-gold">语速估时 + 语音听写 + AI 终面官追问</span>
+        </div>
+        <h1>央企与数字化转型面试实战特训（20 道高频核心真题）</h1>
+        <p class="hero-desc">
+          深度覆盖<strong>求职动机与国投认知、数字化转型与运营管理、Spring AOP/高可用架构技术深挖、跨部门情景应变与合规红线、无领导群面排序与 2026 时政思辨</strong>五大面试考场维度。每题配有<strong>考官意图拆解、踩坑雷区、高分口述范答、连环追问预测</strong>，支持倒计时模拟、语音转文字口述，并一键生成<strong>AI 终面官点评与 3 轮连环追问 Prompt</strong>。
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary btn-lg" id="btnIvRandomStart">🎲 随机抽题开始限时模拟面试</button>
+          <button class="btn-secondary btn-lg" id="btnIvStartFirst">🎤 从第 1 题（2分钟自我介绍）开始</button>
+          <button class="btn-outline btn-lg" id="btnIvUniversalPrompt">🤖 通用 AI 面试官点评/对练 Prompt</button>
+        </div>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <div class="metric-val" id="ivStatTotal">20 题</div>
+          <div class="metric-lbl">五大维度高频面试题</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="ivStatPracticed">0 题</div>
+          <div class="metric-lbl">已草拟口述要点/逐字稿</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="ivStatMastered">0 题</div>
+          <div class="metric-lbl">已标记熟练掌握</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="ivStatWords">0 字</div>
+          <div class="metric-lbl">累计打磨口述稿字数</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="catalog-head">
+        <h2>央企 / 数字化运营管理岗 · 高频面试题库</h2>
+        <div class="filter-bar" id="ivCategoryFilters"></div>
+      </div>
+      <div class="topic-grid" id="ivTopicGrid"></div>
+    </section>
+  </main>
+
+  <!-- 视图四：面试模拟实战工作台 -->
+  <main class="studio-shell" id="viewInterviewStudio" style="display:none;">
+    <aside class="studio-left">
+      <div class="left-tabs" id="ivLeftTabs">
+        <button class="ltab iv-ltab active" data-ivtab="question">📋 题干与雷区</button>
+        <button class="ltab iv-ltab" data-ivtab="framework">🧭 高分框架</button>
+        <button class="ltab iv-ltab" data-ivtab="sample">🏆 口述范答与追问</button>
+      </div>
+      <div class="left-scroll" id="ivLeftPane"></div>
+    </aside>
+
+    <section class="studio-right">
+      <div class="desk-topbar">
+        <div class="iv-timer-bar">
+          <span class="iv-clock" id="ivTimerClock">02:00</span>
+          <button class="btn-sm btn-secondary" id="btnIvTimerToggle">▶ 开始计时</button>
+          <button class="btn-sm btn-outline" id="btnIvTimerReset">↺ 重置</button>
+          <button class="btn-sm btn-outline iv-voice-btn" id="btnIvVoice">🎙️ 语音口述转文字</button>
+        </div>
+        <div class="desk-actions">
+          <button class="mode-pill" id="btnIvToggleMastered">○ 标记为已掌握</button>
+          <button class="btn-sm btn-outline" id="btnIvRandomNext">🎲 换一道随机题</button>
+          <button class="btn-sm btn-outline" id="btnIvExportMd">⬇ 导出 MD</button>
+          <button class="btn-sm btn-outline" id="btnIvClearAns">清空</button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stats-left">
+          <span id="ivTargetTimeBadge" class="muted">建议口述时长：2 分钟</span>
+          <span>当前字数：<strong id="ivLiveChars">0</strong> 字</span>
+          <span>估算口述时长：<strong id="ivLiveEstTime">0 秒</strong> <small class="muted">(按 220 字/分)</small></span>
+        </div>
+        <span class="status-tag" id="ivTimeStatusTag">待模拟作答</span>
+      </div>
+
+      <div class="editor-wrap">
+        <textarea id="ivAnswerTextarea" class="essay-paper" placeholder="你可以点击上方「🎙️ 语音口述转文字」直接开口对着麦克风模拟作答，或者在此手写你的口述逐字稿 / 核心分点（第一、第二、第三……）。&#10;&#10;写完/说完后，点击右下角「⚡ 一键复制 AI 终面官点评 Prompt」，即可让 AI 按国投高新终面标准给你打分、挑雷区、改写自然口述稿，并发起 3 轮连环追问！"></textarea>
+      </div>
+
+      <div class="desk-footer">
+        <div class="desk-nav">
+          <button class="btn-sm btn-outline" id="btnIvPrev">← 上一题</button>
+          <button class="btn-sm btn-outline" id="btnIvNext">下一题 →</button>
+        </div>
+        <div class="ai-cta-group">
+          <button class="btn-outline" id="btnIvQuickCopyPrompt">⚡ 一键复制 AI 终面官点评 Prompt</button>
+          <button class="btn-primary" id="btnIvOpenPromptModal">🤖 AI 面试官点评 / 多轮模拟对练</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 弹窗四：面试 AI 考官 Prompt 生成器 -->
+  <div class="modal-overlay" id="modalIvPrompt" style="display:none;">
+    <div class="modal-box modal-xl">
+      <div class="modal-head">
+        <h3 id="ivPromptModalTitle">🎤 央企 AI 终面官点评与模拟追问 Prompt</h3>
+        <button class="modal-close" data-close="modalIvPrompt">✕</button>
+      </div>
+      <div class="modal-subbar" id="ivPromptModeTabs"></div>
+      <div class="modal-body">
+        <div class="prompt-hint-bar">
+          <span id="ivPromptModeDesc"></span>
+          <div style="display:flex;gap:8px;flex-shrink:0;">
+            <button class="btn-sm btn-outline" id="btnIvToggleBlank">切为空白通用模板</button>
+            <button class="btn-sm btn-primary" id="btnIvCopyPrompt">📋 一键复制面试 Prompt</button>
+          </div>
+        </div>
+        <textarea id="ivPromptPreview" class="prompt-preview"></textarea>
+        <div class="prompt-tips">
+          💡 <strong>推荐用法</strong>：选「终面官点评+追问」拿精准打分与口述升格稿；选「多轮实战对练」把 Prompt 发给 AI，AI 会化身国投高新复试考官跟你真刀真枪进行 3 轮连环压力追问！
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 弹窗一：AI 批改诊断 Prompt 生成器 -->
   <div class="modal-overlay" id="modalPrompt" style="display:none;">
     <div class="modal-box modal-xl">
@@ -217,6 +349,8 @@
   <script src="data/essays_part1.js"></script>
   <script src="data/essays_part2.js"></script>
   <script src="data/templates.js"></script>
+  <script src="data/interviews.js"></script>
   <script src="app.js"></script>
+  <script src="interview.js"></script>
 </body>
 </html>

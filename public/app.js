@@ -191,11 +191,16 @@
 
   // ==================== 视图切换 ====================
   function showView(view) {
+    if (window.InterviewModule) window.InterviewModule.hide();
     const isHome = view === "home";
     $("viewHome").style.display = isHome ? "block" : "none";
     $("viewStudio").style.display = isHome ? "none" : "grid";
     $("studioTimerWrap").style.display = isHome ? "none" : "flex";
     $("btnBackHub").style.display = isHome ? "none" : "inline-block";
+    $("btnBackHub").textContent = "← 题目大厅";
+    document.querySelectorAll(".nav-tab").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-nav") === "essay");
+    });
 
     if (isHome) {
       pauseTimer();
@@ -203,6 +208,13 @@
     } else {
       renderStudio();
     }
+  }
+
+  function hideEssayViews() {
+    pauseTimer();
+    $("viewHome").style.display = "none";
+    $("viewStudio").style.display = "none";
+    $("studioTimerWrap").style.display = "none";
   }
 
   // ==================== 大厅视图 ====================
@@ -851,7 +863,13 @@
   // ==================== 事件绑定 ====================
   function initEvents() {
     $("btnGoHome").addEventListener("click", () => showView("home"));
-    $("btnBackHub").addEventListener("click", () => showView("home"));
+    $("btnBackHub").addEventListener("click", () => {
+      if (window.InterviewModule && window.InterviewModule.isActive()) {
+        window.InterviewModule.showHub();
+      } else {
+        showView("home");
+      }
+    });
 
     $("btnQuickStart").addEventListener("click", () => {
       state.currentTopicId = TOPICS[0].id;
@@ -1023,6 +1041,12 @@
       });
     });
   }
+
+  // Expose hooks for interview.js cross-navigation
+  window.StudioToast = showToast;
+  window.StudioCopy = copyToClipboard;
+  window.StudioHideEssayViews = hideEssayViews;
+  window.StudioShowEssayHub = () => showView("home");
 
   // Boot
   initEvents();
