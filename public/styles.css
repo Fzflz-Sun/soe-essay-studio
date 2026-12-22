@@ -1104,6 +1104,226 @@ mark.hl-buzz {
   50% { opacity: 0.72; }
 }
 
+.pitfall-card {
+  border-left: 4px solid var(--crimson);
+  background: #fffafa;
+}
+
+/* ==================== 护眼黑暗模式 (Dark Mode) ==================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --navy: #7db4ff;
+  --navy-deep: #eef4ff;
+  --crimson: #e8626b;
+  --crimson-soft: rgba(232, 98, 107, 0.16);
+  --gold: #f4be52;
+  --gold-soft: rgba(244, 190, 82, 0.16);
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.16);
+  --paper-bg: #0f141c;
+  --surface: #171e2b;
+  --border: #283347;
+  --border-strong: #394862;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .topbar {
+  background: linear-gradient(90deg, #0b1220 0%, #13213a 100%);
+  border-bottom: 1px solid #24324a;
+}
+
+[data-theme="dark"] .nav-tab.active {
+  background: #253654;
+  color: #f8fafc;
+  box-shadow: inset 0 0 0 1px rgba(125, 180, 255, 0.35);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: #b92b35;
+  border-color: #c93b45;
+  color: #fff;
+}
+[data-theme="dark"] .btn-primary:hover {
+  background: #9f222b;
+}
+
+[data-theme="dark"] .btn-secondary {
+  background: #224478;
+  border-color: #2f5b9c;
+  color: #f1f5f9;
+}
+[data-theme="dark"] .btn-secondary:hover {
+  background: #1b3763;
+}
+
+[data-theme="dark"] .btn-outline {
+  background: #1c2536;
+  color: #d7e3f7;
+  border-color: var(--border-strong);
+}
+[data-theme="dark"] .btn-outline:hover {
+  background: #253147;
+  border-color: var(--navy);
+}
+
+[data-theme="dark"] .metric-card,
+[data-theme="dark"] .tk-card,
+[data-theme="dark"] .ver-card,
+[data-theme="dark"] .sample-title-chip {
+  background: #1d2636;
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .badge-navy {
+  background: rgba(125, 180, 255, 0.16);
+  color: #9dc7ff;
+}
+
+[data-theme="dark"] .badge-gray,
+[data-theme="dark"] .status-tag {
+  background: #232d40;
+  color: #b4c0d3;
+}
+
+[data-theme="dark"] .status-tag.ok { background: var(--green-soft); color: var(--green); }
+[data-theme="dark"] .status-tag.short { background: var(--gold-soft); color: var(--gold); }
+[data-theme="dark"] .status-tag.long { background: rgba(125, 180, 255, 0.16); color: #9dc7ff; }
+
+[data-theme="dark"] .filter-chip,
+[data-theme="dark"] .mode-pill {
+  background: #1b2434;
+  color: #b6c2d6;
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .filter-chip.active,
+[data-theme="dark"] .mode-pill.active {
+  background: #264a80;
+  color: #fff;
+  border-color: #3d6cb0;
+}
+
+[data-theme="dark"] .topic-card:hover {
+  border-color: var(--crimson);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .topic-card-foot {
+  border-top-color: var(--border);
+}
+
+[data-theme="dark"] .buzz-pill {
+  background: #202a3c;
+  color: #c2cede;
+  border-color: #303e56;
+}
+
+[data-theme="dark"] .buzz-pill.hit {
+  background: var(--green-soft);
+  color: var(--green);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+[data-theme="dark"] .studio-left,
+[data-theme="dark"] .guided-wrap {
+  background: #131924;
+}
+
+[data-theme="dark"] .left-tabs,
+[data-theme="dark"] .studio-right,
+[data-theme="dark"] .essay-paper,
+[data-theme="dark"] .material-card,
+[data-theme="dark"] .rubric-row,
+[data-theme="dark"] .spoiler-gate,
+[data-theme="dark"] .outline-card,
+[data-theme="dark"] .sample-paper,
+[data-theme="dark"] .g-card,
+[data-theme="dark"] .phrase-item,
+[data-theme="dark"] .modal-box {
+  background: #171e2b;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .desk-topbar,
+[data-theme="dark"] .desk-footer,
+[data-theme="dark"] .modal-subbar {
+  background: #131a26;
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .title-input-wrap {
+  border-bottom-color: var(--border);
+  background: #171e2b;
+}
+
+[data-theme="dark"] .title-input {
+  background: transparent;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .essay-paper,
+[data-theme="dark"] .g-textarea,
+[data-theme="dark"] .prompt-preview {
+  background: #141b27;
+  color: #e2e8f0;
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .essay-paper::placeholder,
+[data-theme="dark"] .title-input::placeholder,
+[data-theme="dark"] .g-textarea::placeholder {
+  color: #6b7a92;
+}
+
+[data-theme="dark"] .word-progress {
+  background: #232d40;
+}
+
+[data-theme="dark"] .sample-paper {
+  color: #dce4f0;
+}
+
+[data-theme="dark"] mark.hl-buzz {
+  background: rgba(244, 190, 82, 0.28);
+  color: #fde68a;
+}
+
+[data-theme="dark"] .pitfall-card,
+[data-theme="dark"] .tk-warn {
+  background: rgba(232, 98, 107, 0.1);
+  border-color: rgba(232, 98, 107, 0.35);
+  border-left-color: var(--crimson);
+}
+
+[data-theme="dark"] .modal-head {
+  background: #0e1726;
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme="dark"] .prompt-tips {
+  background: rgba(125, 180, 255, 0.1);
+  border-color: rgba(125, 180, 255, 0.3);
+  color: #c7d9f5;
+}
+
+[data-theme="dark"] .iv-clock {
+  background: #1c2536;
+  color: #eef4ff;
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .toast {
+  background: #253654;
+  border: 1px solid #3c547d;
+}
+
+[data-theme="dark"] .wf-arrow {
+  color: #556580;
+}
+
 @media (max-width: 1060px) {
   .hero, .tk-grid { grid-template-columns: 1fr; }
   .topic-grid { grid-template-columns: repeat(2, 1fr); }

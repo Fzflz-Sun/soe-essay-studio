@@ -410,7 +410,7 @@
           <div>${esc(q.intent)}</div>
         </div>
 
-        <div class="outline-card" style="border-left:4px solid var(--crimson);background:#fffafa;">
+        <div class="outline-card pitfall-card">
           <h4>⚠️ 极易扣分的常见雷区</h4>
           <ul>
             ${q.pitfalls.map((p) => `<li>${esc(p)}</li>`).join("")}

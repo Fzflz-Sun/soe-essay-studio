@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>央企申论写作 &amp; 面试实战精训工坊 · 2026 时政作文与 AI 面试官</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("soe_studio_theme_v1");
+        var preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && preferDark)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -38,6 +49,7 @@
     </div>
 
     <div class="topbar-right">
+      <button class="btn-ghost" id="btnToggleTheme" title="切换日间/护眼夜间模式">🌙 夜间</button>
       <button class="btn-ghost" id="btnOpenToolkit">📚 模板与金句库</button>
       <button class="btn-ghost" id="btnOpenUniversalPrompt">🤖 通用 AI 批改 Prompt</button>
       <button class="btn-outline-light" id="btnBackHub" style="display:none;">← 题目大厅</button>
