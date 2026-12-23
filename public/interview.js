@@ -39,6 +39,7 @@
   // Interview AI Prompt modal state
   let ivPromptMode = "eval";
   let ivPromptBlank = false;
+  let ivRescueTab = "tech_blank";
 
   const $ = (id) => document.getElementById(id);
 
@@ -686,6 +687,124 @@
     showToast("已导出本题面试复盘与 AI 点评 Markdown！");
   }
 
+  // ==================== 万能救场与高压破局速查卡弹窗 ====================
+  function openIvRescueModal(tabId) {
+    const guide = window.INTERVIEW_RESCUE_GUIDE || [];
+    if (!guide.length) return;
+    if (tabId) ivRescueTab = tabId;
+    renderIvRescueModal();
+    $("modalIvRescue").style.display = "flex";
+  }
+
+  function renderIvRescueModal() {
+    const guide = window.INTERVIEW_RESCUE_GUIDE || [];
+    const cur = guide.find((g) => g.id === ivRescueTab) || guide[0];
+    if (!cur) return;
+
+    const tabs = $("ivRescueTabs");
+    tabs.innerHTML = guide
+      .map(
+        (g) => `
+      <button class="filter-chip ${g.id === cur.id ? "active" : ""}" data-rtab="${g.id}">
+        ${esc(g.title)}
+      </button>
+    `
+      )
+      .join("");
+    tabs.querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        ivRescueTab = b.getAttribute("data-rtab");
+        renderIvRescueModal();
+      });
+    });
+
+    const drillMap = {
+      tech_blank: { id: "iv-25", label: "🎯 去演练「陌生技术题救场」真题" },
+      pressure: { id: "iv-26", label: "🎯 去演练「高压否定反杀」真题" },
+      blank_mind: { id: "iv-27", label: "🎯 去演练「陌生业务/断片万能骨架」真题" },
+      cheat_phrases: { id: "iv-28", label: "🎯 去演练「连环深挖触底收场」真题" }
+    };
+    const drill = drillMap[cur.id];
+
+    const body = $("ivRescueBody");
+    if (cur.phrases) {
+      body.innerHTML = `
+        <div class="rescue-intro">
+          <span class="badge badge-crimson">${esc(cur.badge)}</span>
+          <p>${formatRich(cur.intro)}</p>
+        </div>
+        <div class="rescue-phrase-grid">
+          ${cur.phrases
+            .map(
+              (p, i) => `
+            <div class="rescue-phrase-card">
+              <div class="rescue-phrase-head">
+                <span class="fu-badge">${esc(p.scene)}</span>
+                <button type="button" class="btn-xs btn-outline rescue-copy-p" data-pidx="${i}">复制这句</button>
+              </div>
+              <div class="rescue-phrase-text">“${formatRich(p.text)}”</div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        ${
+          drill
+            ? `<div class="rescue-cta-row"><button type="button" class="btn-primary" id="btnRescueGoDrill">${esc(drill.label)}</button></div>`
+            : ""
+        }
+      `;
+      body.querySelectorAll(".rescue-copy-p").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = cur.phrases[Number(btn.getAttribute("data-pidx"))];
+          if (p) copyText(p.text, `已复制「${p.scene}」救场金句！`);
+        });
+      });
+    } else {
+      body.innerHTML = `
+        <div class="rescue-intro">
+          <span class="badge badge-crimson">${esc(cur.badge)}</span>
+          <p>${formatRich(cur.intro)}</p>
+        </div>
+        <div class="rescue-steps">
+          ${(cur.steps || [])
+            .map(
+              (s) => `
+            <div class="rescue-step-card">
+              <div class="rescue-step-label">${esc(s.label)}</div>
+              <div class="rescue-step-text">${formatRich(s.text)}</div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        ${
+          cur.redlines && cur.redlines.length
+            ? `
+          <div class="outline-card pitfall-card" style="margin-top:12px;">
+            <h4>⚠️ 绝对不能踩的红线</h4>
+            <ul>${cur.redlines.map((r) => `<li>${formatRich(r)}</li>`).join("")}</ul>
+          </div>
+        `
+            : ""
+        }
+        ${
+          drill
+            ? `<div class="rescue-cta-row"><button type="button" class="btn-primary" id="btnRescueGoDrill">${esc(drill.label)}</button></div>`
+            : ""
+        }
+      `;
+    }
+
+    const goBtn = $("btnRescueGoDrill");
+    if (goBtn && drill) {
+      goBtn.addEventListener("click", () => {
+        $("modalIvRescue").style.display = "none";
+        showInterviewStudio(drill.id);
+      });
+    }
+  }
+
   // ==================== 绑定事件 ====================
   function initInterviewEvents() {
     document.querySelectorAll(".nav-tab").forEach((btn) => {
@@ -705,6 +824,8 @@
       heroBtn.addEventListener("click", () => showInterviewHub());
     }
 
+    $("btnIvOpenRescue").addEventListener("click", () => openIvRescueModal("tech_blank"));
+    $("btnIvStudioRescue").addEventListener("click", () => openIvRescueModal("tech_blank"));
     $("btnIvRandomStart").addEventListener("click", drawRandomQuestion);
     $("btnIvStartFirst").addEventListener("click", () => showInterviewStudio(QUESTIONS[0].id));
     $("btnIvUniversalPrompt").addEventListener("click", () => openIvPromptModal({ mode: "eval", blank: true }));
@@ -780,6 +901,9 @@
 
     $("modalIvPrompt").addEventListener("click", (e) => {
       if (e.target === $("modalIvPrompt")) $("modalIvPrompt").style.display = "none";
+    });
+    $("modalIvRescue").addEventListener("click", (e) => {
+      if (e.target === $("modalIvRescue")) $("modalIvRescue").style.display = "none";
     });
   }
 

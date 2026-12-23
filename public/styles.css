@@ -1241,6 +1241,87 @@ mark.hl-buzz {
   font-size: 13.5px;
 }
 
+.rescue-intro {
+  background: #f6f9fd;
+  border: 1px solid #d9e4f5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.rescue-intro p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.rescue-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.rescue-step-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+
+.rescue-step-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy-deep);
+  margin-bottom: 5px;
+}
+
+.rescue-step-text {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.rescue-phrase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.rescue-phrase-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rescue-phrase-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rescue-phrase-text {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.rescue-cta-row {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 720px) {
+  .rescue-phrase-grid { grid-template-columns: 1fr; }
+}
+
 /* ==================== 护眼黑暗模式 (Dark Mode) ==================== */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -1482,6 +1563,31 @@ html[data-theme="dark"] .topic-card {
 }
 
 [data-theme="dark"] .fu-a-body p {
+  color: #dce4f0;
+}
+
+[data-theme="dark"] .rescue-intro {
+  background: rgba(125, 180, 255, 0.1);
+  border-color: rgba(125, 180, 255, 0.28);
+}
+
+[data-theme="dark"] .rescue-step-card,
+[data-theme="dark"] .rescue-phrase-card {
+  background: #141b27;
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .rescue-step-card {
+  border-left-color: var(--navy);
+}
+
+[data-theme="dark"] .rescue-step-label {
+  color: #9dc7ff;
+}
+
+[data-theme="dark"] .rescue-step-text,
+[data-theme="dark"] .rescue-phrase-text,
+[data-theme="dark"] .rescue-intro p {
   color: #dce4f0;
 }
 

@@ -38,7 +38,7 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261222v4" />
+  <link rel="stylesheet" href="styles.css?v=20261223v5" />
 </head>
 <body>
   <!-- 顶部导航栏 -->
@@ -48,13 +48,13 @@
         <span class="brand-seal">央企</span>
         <div>
           <div class="brand-title">央企申论写作 &amp; 面试精训工坊</div>
-          <div class="brand-sub">2026 时政大作文（12篇）· 个人定制面试实战（24题）· AI 深度诊断</div>
+          <div class="brand-sub">2026 时政大作文（12篇）· 个人定制面试实战（28题）· AI 深度诊断</div>
         </div>
       </div>
 
       <nav class="nav-tabs" aria-label="功能模块切换">
         <button class="nav-tab active" data-nav="essay">✍️ 申论写作 (12)</button>
-        <button class="nav-tab" data-nav="interview">🎤 面试实战 (24) <span class="nav-new">定制版</span></button>
+        <button class="nav-tab" data-nav="interview">🎤 面试实战 (28) <span class="nav-new">含救场法</span></button>
       </nav>
     </div>
 
@@ -94,7 +94,7 @@
         </p>
         <div class="hero-actions">
           <button class="btn-primary btn-lg" id="btnQuickStart">✍️ 开始练第 1 篇（人工智能+）</button>
-          <button class="btn-secondary btn-lg" id="btnHeroInterview">🎤 进入个人定制面试实战（24题）</button>
+          <button class="btn-secondary btn-lg" id="btnHeroInterview">🎤 进入个人定制面试实战（28题）</button>
           <button class="btn-outline btn-lg" id="btnHeroPrompt">🤖 查看/复制标准 AI 批改 Prompt</button>
           <button class="btn-outline btn-lg" id="btnHeroToolkit">📖 先看“五段三分式”速成模板</button>
         </div>
@@ -215,21 +215,22 @@
           <span class="badge badge-navy">澳国立CS + 智源FlagOS + 建行2年 + 英语专八</span>
           <span class="badge badge-gold">语速估时 + 语音听写 + AI 终面官追问</span>
         </div>
-        <h1>个人定制版 · 央企与数字化转型面试实战（24 道高频核心真题）</h1>
+        <h1>个人定制版 · 央企与数字化转型面试实战（28 道高频核心真题）</h1>
         <p class="hero-desc">
-          已深度结合你的个人履历（<strong>建行北京分行跨行支付系统验收与业务业绩 + 智源研究院 FlagOS/国家创新中心/非盟合作 + 澳国立 CS 全栈与 AI 生成/向量检索项目 + 英语专八</strong>）重写全部 24 题满分口述稿，并专项新增<strong>「笔试表现复盘与弱项回应（4题）」</strong>，帮你在面试场把复合背景转化为不可替代的录用护城河。
+          已深度结合你的个人履历（<strong>建行北京分行跨行支付系统验收与业务业绩 + 智源研究院 FlagOS/国家创新中心/非盟合作 + 澳国立 CS 全栈与 AI 生成/向量检索项目 + 英语专八</strong>）重写全部 28 题满分口述稿与 40 个连环追问答案，并专项配备<strong>「笔试表现复盘（4题）」</strong>与<strong>「万能救场与高压破局（4题 + 考场速查卡）」</strong>，不管遇到没学过的技术题还是高压刁难题都能稳住反杀。
         </p>
         <div class="hero-actions">
-          <button class="btn-primary btn-lg" id="btnIvStartFirst">🛡️ 优先攻克「笔试弱项怎么答」(4题)</button>
-          <button class="btn-secondary btn-lg" id="btnIvRandomStart">🎲 随机抽题开始限时模拟面试</button>
-          <button class="btn-outline btn-lg" id="btnIvUniversalPrompt">🤖 通用 AI 面试官点评/对练 Prompt</button>
+          <button class="btn-primary btn-lg" id="btnIvOpenRescue">🆘 万能救场与高压破局速查卡</button>
+          <button class="btn-secondary btn-lg" id="btnIvStartFirst">🛡️ 优先攻克「笔试弱项怎么答」(4题)</button>
+          <button class="btn-outline btn-lg" id="btnIvRandomStart">🎲 随机抽题限时模拟</button>
+          <button class="btn-outline btn-lg" id="btnIvUniversalPrompt">🤖 通用 AI 面试官 Prompt</button>
         </div>
       </div>
 
       <div class="hero-metrics">
         <div class="metric-card">
-          <div class="metric-val" id="ivStatTotal">24 题</div>
-          <div class="metric-lbl">六大维度定制面试题</div>
+          <div class="metric-val" id="ivStatTotal">28 题</div>
+          <div class="metric-lbl">七大维度定制面试题</div>
         </div>
         <div class="metric-card">
           <div class="metric-val" id="ivStatPracticed">0 题</div>
@@ -275,6 +276,7 @@
           <button class="btn-sm btn-outline iv-voice-btn" id="btnIvVoice">🎙️ 语音口述转文字</button>
         </div>
         <div class="desk-actions">
+          <button class="btn-sm btn-outline" id="btnIvStudioRescue">🆘 万能救场卡</button>
           <button class="mode-pill" id="btnIvToggleMastered">○ 标记为已掌握</button>
           <button class="btn-sm btn-outline" id="btnIvRandomNext">🎲 换一道随机题</button>
           <button class="btn-sm btn-outline" id="btnIvExportMd">⬇ 导出 MD</button>
@@ -307,6 +309,18 @@
       </div>
     </section>
   </main>
+
+  <!-- 弹窗五：面试万能救场与高压破局速查卡 -->
+  <div class="modal-overlay" id="modalIvRescue" style="display:none;">
+    <div class="modal-box modal-xl">
+      <div class="modal-head">
+        <h3>🆘 面试万能救场与高压破局速查手册（陌生技术 + 压力常规题通用解法）</h3>
+        <button class="modal-close" data-close="modalIvRescue">✕</button>
+      </div>
+      <div class="modal-subbar" id="ivRescueTabs"></div>
+      <div class="modal-body" id="ivRescueBody"></div>
+    </div>
+  </div>
 
   <!-- 弹窗四：面试 AI 考官 Prompt 生成器 -->
   <div class="modal-overlay" id="modalIvPrompt" style="display:none;">
@@ -381,11 +395,11 @@
 
   <div class="toast" id="toast" style="display:none;"></div>
 
-  <script src="data/essays_part1.js?v=20261222v4"></script>
-  <script src="data/essays_part2.js?v=20261222v4"></script>
-  <script src="data/templates.js?v=20261222v4"></script>
-  <script src="data/interviews.js?v=20261222v4"></script>
-  <script src="app.js?v=20261222v4"></script>
-  <script src="interview.js?v=20261222v4"></script>
+  <script src="data/essays_part1.js?v=20261223v5"></script>
+  <script src="data/essays_part2.js?v=20261223v5"></script>
+  <script src="data/templates.js?v=20261223v5"></script>
+  <script src="data/interviews.js?v=20261223v5"></script>
+  <script src="app.js?v=20261223v5"></script>
+  <script src="interview.js?v=20261223v5"></script>
 </body>
 </html>
